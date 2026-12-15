@@ -1,0 +1,821 @@
+[
+  {
+    "id": 1,
+    "language": "English",
+    "text": "I love you",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 2,
+    "language": "French",
+    "text": "Je t'aime",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 3,
+    "language": "Japanese",
+    "text": "愛してる",
+    "script": "Japanese",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 4,
+    "language": "Tamil",
+    "text": "நான் உன்னை காதலிக்கிறேன்",
+    "script": "Tamil",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 5,
+    "language": "Spanish",
+    "text": "Te amo",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 6,
+    "language": "Mandarin Chinese",
+    "text": "我爱你",
+    "script": "Han",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 7,
+    "language": "Cantonese",
+    "text": "我愛你",
+    "script": "Han",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 8,
+    "language": "Korean",
+    "text": "사랑해",
+    "script": "Hangul",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 9,
+    "language": "Hindi",
+    "text": "मैं तुमसे प्यार करता हूँ",
+    "script": "Devanagari",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 10,
+    "language": "Bengali",
+    "text": "আমি তোমাকে ভালোবাসি",
+    "script": "Bengali",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 11,
+    "language": "Telugu",
+    "text": "నేను నిన్ను ప్రేమిస్తున్నాను",
+    "script": "Telugu",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 12,
+    "language": "Marathi",
+    "text": "मी तुझ्यावर प्रेम करतो",
+    "script": "Devanagari",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 13,
+    "language": "Kannada",
+    "text": "ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ",
+    "script": "Kannada",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 14,
+    "language": "Malayalam",
+    "text": "ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു",
+    "script": "Malayalam",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 15,
+    "language": "Gujarati",
+    "text": "હું તને પ્રેમ કરું છું",
+    "script": "Gujarati",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 16,
+    "language": "Punjabi",
+    "text": "ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ",
+    "script": "Gurmukhi",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 17,
+    "language": "Odia",
+    "text": "ମୁଁ ତୁମକୁ ଭଲପାଏ",
+    "script": "Odia",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 18,
+    "language": "Assamese",
+    "text": "মই তোমাক ভাল পাওঁ",
+    "script": "Bengali",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 19,
+    "language": "Urdu",
+    "text": "میں تم سے پیار کرتا ہوں",
+    "script": "Arabic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 20,
+    "language": "Nepali",
+    "text": "म तिमीलाई माया गर्छु",
+    "script": "Devanagari",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 21,
+    "language": "Sinhala",
+    "text": "මම ඔයාට ආදරෙයි",
+    "script": "Sinhala",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 22,
+    "language": "Sanskrit",
+    "text": "अहं त्वां स्निह्यामि",
+    "script": "Devanagari",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 23,
+    "language": "Arabic",
+    "text": "أحبك",
+    "script": "Arabic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 24,
+    "language": "Persian",
+    "text": "دوستت دارم",
+    "script": "Arabic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 25,
+    "language": "Turkish",
+    "text": "Seni seviyorum",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 26,
+    "language": "Azerbaijani",
+    "text": "Mən səni sevirəm",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 27,
+    "language": "Kurdish",
+    "text": "Ez ji te hez dikim",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 28,
+    "language": "Hebrew",
+    "text": "אני אוהב אותך",
+    "script": "Hebrew",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 29,
+    "language": "Armenian",
+    "text": "Ես քեզ սիրում եմ",
+    "script": "Armenian",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 30,
+    "language": "Georgian",
+    "text": "მიყვარხარ",
+    "script": "Georgian",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 31,
+    "language": "Russian",
+    "text": "Я тебя люблю",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 32,
+    "language": "Ukrainian",
+    "text": "Я тебе кохаю",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 33,
+    "language": "Belarusian",
+    "text": "Я цябе кахаю",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 34,
+    "language": "Polish",
+    "text": "Kocham Cię",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 35,
+    "language": "Czech",
+    "text": "Miluji tě",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 36,
+    "language": "Slovak",
+    "text": "Ľúbim ťa",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 37,
+    "language": "Bulgarian",
+    "text": "Обичам те",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 38,
+    "language": "Serbian",
+    "text": "Волим те",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 39,
+    "language": "Croatian",
+    "text": "Volim te",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 40,
+    "language": "Bosnian",
+    "text": "Volim te",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 41,
+    "language": "Slovenian",
+    "text": "Ljubim te",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 42,
+    "language": "Macedonian",
+    "text": "Те сакам",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 43,
+    "language": "German",
+    "text": "Ich liebe dich",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 44,
+    "language": "Dutch",
+    "text": "Ik hou van jou",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 45,
+    "language": "Afrikaans",
+    "text": "Ek is lief vir jou",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 46,
+    "language": "Italian",
+    "text": "Ti amo",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 47,
+    "language": "Portuguese",
+    "text": "Eu te amo",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 48,
+    "language": "Romanian",
+    "text": "Te iubesc",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 49,
+    "language": "Catalan",
+    "text": "T'estimo",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 50,
+    "language": "Galician",
+    "text": "Ámote",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 51,
+    "language": "Basque",
+    "text": "Maite zaitut",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 52,
+    "language": "Greek",
+    "text": "Σ' αγαπώ",
+    "script": "Greek",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 53,
+    "language": "Swedish",
+    "text": "Jag älskar dig",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 54,
+    "language": "Norwegian",
+    "text": "Jeg elsker deg",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 55,
+    "language": "Danish",
+    "text": "Jeg elsker dig",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 56,
+    "language": "Finnish",
+    "text": "Minä rakastan sinua",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 57,
+    "language": "Icelandic",
+    "text": "Ég elska þig",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 58,
+    "language": "Estonian",
+    "text": "Ma armastan sind",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 59,
+    "language": "Latvian",
+    "text": "Es tevi mīlu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 60,
+    "language": "Lithuanian",
+    "text": "Aš tave myliu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 61,
+    "language": "Hungarian",
+    "text": "Szeretlek",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 62,
+    "language": "Irish",
+    "text": "Tá grá agam duit",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 63,
+    "language": "Scottish Gaelic",
+    "text": "Tha gaol agam ort",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 64,
+    "language": "Welsh",
+    "text": "Rwy'n dy garu di",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 65,
+    "language": "Maltese",
+    "text": "Inħobbok",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 66,
+    "language": "Albanian",
+    "text": "Të dua",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 67,
+    "language": "Latin",
+    "text": "Te amo",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 68,
+    "language": "Esperanto",
+    "text": "Mi amas vin",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 69,
+    "language": "Vietnamese",
+    "text": "Anh yêu em",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 70,
+    "language": "Thai",
+    "text": "ฉันรักคุณ",
+    "script": "Thai",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 71,
+    "language": "Lao",
+    "text": "ຂ້ອຍຮັກເຈົ້າ",
+    "script": "Lao",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 72,
+    "language": "Khmer",
+    "text": "ខ្ញុំស្រឡាញ់អ្នក",
+    "script": "Khmer",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 73,
+    "language": "Burmese",
+    "text": "မင်းကိုချစ်တယ်",
+    "script": "Myanmar",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 74,
+    "language": "Indonesian",
+    "text": "Aku cinta kamu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 75,
+    "language": "Malay",
+    "text": "Saya cinta padamu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 76,
+    "language": "Javanese",
+    "text": "Aku tresna marang sliramu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 77,
+    "language": "Sundanese",
+    "text": "Abdi bogoh ka anjeun",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 78,
+    "language": "Tagalog",
+    "text": "Mahal kita",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 79,
+    "language": "Cebuano",
+    "text": "Gihigugma ko ikaw",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 80,
+    "language": "Ilocano",
+    "text": "Ay-ayatenka",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 81,
+    "language": "Hawaiian",
+    "text": "Aloha wau iā ʻoe",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 82,
+    "language": "Maori",
+    "text": "Aroha ahau ki a koe",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 83,
+    "language": "Samoan",
+    "text": "Ou te alofa ia te oe",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 84,
+    "language": "Tongan",
+    "text": "Oku ou ʻofa atu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 85,
+    "language": "Fijian",
+    "text": "Au domoni iko",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 86,
+    "language": "Tahitian",
+    "text": "Ua here vau ia oe",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 87,
+    "language": "Mongolian",
+    "text": "Би чамд хайртай",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 88,
+    "language": "Kazakh",
+    "text": "Мен сені жақсы көремін",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 89,
+    "language": "Uzbek",
+    "text": "Men seni sevaman",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 90,
+    "language": "Kyrgyz",
+    "text": "Мен сени сүйөм",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 91,
+    "language": "Turkmen",
+    "text": "Men seni söýýärin",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 92,
+    "language": "Tajik",
+    "text": "Ман туро дӯст медорам",
+    "script": "Cyrillic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 93,
+    "language": "Pashto",
+    "text": "زه تا سره مینه لرم",
+    "script": "Arabic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 94,
+    "language": "Uyghur",
+    "text": "مەن سېنى سۆيىمەن",
+    "script": "Arabic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 95,
+    "language": "Tibetan",
+    "text": "ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད",
+    "script": "Tibetan",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 96,
+    "language": "Swahili",
+    "text": "Nakupenda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 97,
+    "language": "Amharic",
+    "text": "እወድሃለሁ",
+    "script": "Ethiopic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 98,
+    "language": "Oromo",
+    "text": "Sin jaalladha",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 99,
+    "language": "Somali",
+    "text": "Waan ku jeclahay",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 100,
+    "language": "Yoruba",
+    "text": "Mo nifẹ rẹ",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 101,
+    "language": "Igbo",
+    "text": "A hụrụ m gị n'anya",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 102,
+    "language": "Hausa",
+    "text": "Ina son ka",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 103,
+    "language": "Zulu",
+    "text": "Ngiyakuthanda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 104,
+    "language": "Xhosa",
+    "text": "Ndiyakuthanda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 105,
+    "language": "Shona",
+    "text": "Ndinokuda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 106,
+    "language": "Chichewa",
+    "text": "Ndimakukonda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 107,
+    "language": "Malagasy",
+    "text": "Tiako ianao",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 108,
+    "language": "Kinyarwanda",
+    "text": "Ndagukunda",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 109,
+    "language": "Luganda",
+    "text": "Nkwagala",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 110,
+    "language": "Tigrinya",
+    "text": "የፍቅረካ እየ",
+    "script": "Ethiopic",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 111,
+    "language": "Wolof",
+    "text": "Nopp naa la",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 112,
+    "language": "Sesotho",
+    "text": "Ke a o rata",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 113,
+    "language": "Setswana",
+    "text": "Ke a go rata",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 114,
+    "language": "Quechua",
+    "text": "Kuyayki",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 115,
+    "language": "Guarani",
+    "text": "Rohayhu",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 116,
+    "language": "Nahuatl",
+    "text": "Nimitztlazohtla",
+    "script": "Latin",
+    "colorGroup": "pink"
+  },
+  {
+    "id": 117,
+    "language": "Cherokee",
+    "text": "ᎬᎨᏳᎢ",
+    "script": "Cherokee",
+    "colorGroup": "pink"
+  }
+]
