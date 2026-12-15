@@ -5,20 +5,21 @@
  *   0.96 - 1.00 (17.3s - 18s): Final settling & glow
  */
 export const bloomConfig = {
-  duration: 18.0,
+  duration: 19.0,
   defaultSpeed: 1.0,
   autoPlay: true,
 
-  scatterWindow: { start: 0.0, end: 0.4 },
-  stemGrowthWindow: { start: 0.08, end: 0.38 },
+  // 0.00-0.10: 10,000 words float scattered on screen before streaming inward
+  scatterWindow: { start: 0.10, end: 0.44 },
+  stemGrowthWindow: { start: 0.14, end: 0.42 },
 
   // Normalized [start, end] windows within [0, 1] global progress
   layerWindows: {
-    outer:      { start: 0.38, end: 0.66 },
-    upperOuter: { start: 0.44, end: 0.74 },
-    middle:     { start: 0.52, end: 0.82 },
-    upperInner: { start: 0.60, end: 0.90 },
-    inner:      { start: 0.68, end: 0.97 },
+    outer:      { start: 0.42, end: 0.68 },
+    upperOuter: { start: 0.48, end: 0.76 },
+    middle:     { start: 0.56, end: 0.84 },
+    upperInner: { start: 0.64, end: 0.92 },
+    inner:      { start: 0.72, end: 0.98 },
   },
 
   closedStates: {

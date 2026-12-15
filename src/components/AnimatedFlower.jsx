@@ -27,6 +27,7 @@ const scatterVert = /* glsl */ `
   attribute float aScale;
 
   uniform float uScatterProgress; // 0..1 during scatter -> bud phase
+  uniform float uTime;
   uniform float uAspect;
   uniform float uGlobalFade;
 
@@ -49,10 +50,17 @@ const scatterVert = /* glsl */ `
       aStartPos.x * sn + aStartPos.z * cs
     );
 
+    // Gentle ambient drift while scattered on screen before streaming inward
+    vec3 drift = vec3(
+      sin(uTime * 0.8 + aDelay * 12.0) * 0.18,
+      cos(uTime * 0.7 + aStartPos.x) * 0.14,
+      sin(uTime * 0.6 + aStartPos.z) * 0.18
+    ) * (1.0 - ease);
+
     // Curved radial arc into the bud instead of snapping into a vertical column
     float arcLift = sin(ease * 3.14159265) * 1.1;
     vec3 radialDir = normalize(vec3(aTargetPos.x, 0.35, aTargetPos.z) + vec3(0.001));
-    vec3 center = mix(swirledStart, aTargetPos, ease) + radialDir * arcLift;
+    vec3 center = mix(swirledStart + drift, aTargetPos, ease) + radialDir * arcLift;
 
     vec3 camRight = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
     vec3 camUp    = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
@@ -167,7 +175,7 @@ export default function AnimatedFlower({
     const atlas = generateTextAtlas(languageData, atlasCfg);
     atlas.texture.anisotropy = Math.min(isMobile ? 4 : 8, gl.capabilities.getMaxAnisotropy());
 
-    const count = isMobile ? 6500 : 12000;
+    const count = 10000;
     const rng = createSeededRng(flowerConfig.seed + 999);
     const aStartPos = new Float32Array(count * 3);
     const aTargetPos = new Float32Array(count * 3);
@@ -247,6 +255,7 @@ export default function AnimatedFlower({
       uniforms: {
         uAtlas: { value: atlas.texture },
         uScatterProgress: { value: 0 },
+        uTime: { value: 0 },
         uAspect: { value: 2.2 },
         uGlobalFade: { value: 1 },
       },
@@ -476,30 +485,31 @@ export default function AnimatedFlower({
       if (onProgressTick) onProgressTick(globalP);
     }
 
-    // 1. Scatter -> Bud Convergence (0.0 -> 0.34, fading out cleanly before petals fully land)
+    // 1. Pre-animation scatter on screen (0.0 -> 0.10), then converge (0.10 -> 0.44)
     const scatterP = smoothstep(
       bloomConfig.scatterWindow.start,
       bloomConfig.scatterWindow.end,
       globalP
     );
-    const scatterFade = (1.0 - smoothstep(0.18, 0.34, globalP)) * 0.75;
+    const scatterFade = (1.0 - smoothstep(0.28, 0.44, globalP)) * 0.85;
     scatterResources.material.uniforms.uScatterProgress.value = scatterP;
+    scatterResources.material.uniforms.uTime.value = tClock;
     scatterResources.material.uniforms.uGlobalFade.value = scatterFade;
 
-    // 2. Bud, Receptacle & Sepals reveal (stem/leaves visible and crisp)
-    const budReveal = smoothstep(0.02, 0.2, globalP);
-    stemResources.recepMaterial.opacity = smoothstep(0.12, 0.32, globalP) * 0.85;
-    leafResources.material.opacity = smoothstep(0.12, 0.32, globalP) * 0.88;
+    // 2. Bud, Receptacle & Sepals reveal after initial scatter hold
+    const budReveal = smoothstep(0.12, 0.28, globalP);
+    stemResources.recepMaterial.opacity = smoothstep(0.16, 0.36, globalP) * 0.85;
+    leafResources.material.opacity = smoothstep(0.16, 0.36, globalP) * 0.88;
 
-    // Animate 6 sepals from cradling the closed bud (+0.58 rad) -> hugging & holding the open bloom (-0.22 rad)
-    const sepalBloom = smoothstep(0.36, 0.72, globalP);
+    // Animate 6 sepals from cradling bud (+0.52 rad) -> sitting cleanly below outer petals (-0.46 rad)
+    const sepalBloom = smoothstep(0.40, 0.74, globalP);
     const sepalEase = 1 - Math.pow(1 - sepalBloom, 3);
     for (let i = 0; i < sepalRefs.current.length; i++) {
       const sp = sepalRefs.current[i];
       if (sp) {
-        sp.rotation.z = 0.58 + (-0.22 - 0.58) * sepalEase;
-        sp.position.x = 0.36 + (0.38 - 0.36) * sepalEase;
-        sp.position.y = -0.02 + (-0.1 - -0.02) * sepalEase;
+        sp.rotation.z = 0.52 + (-0.46 - 0.52) * sepalEase;
+        sp.position.x = 0.34 + (0.30 - 0.34) * sepalEase;
+        sp.position.y = -0.06 + (-0.22 - -0.06) * sepalEase;
       }
     }
 
@@ -622,8 +632,8 @@ export default function AnimatedFlower({
               }}
               geometry={sepalGeo}
               material={leafResources.material}
-              position={[0.36, -0.02, 0]}
-              rotation={[0, 0, 0.58]}
+              position={[0.34, -0.06, 0]}
+              rotation={[0, 0, 0.52]}
             />
           </group>
         ))}
