@@ -245,9 +245,9 @@ export function createTypographicStemTexture(phrases) {
   ctx.textBaseline = 'middle';
 
   const grad = ctx.createLinearGradient(0, 0, w, 0);
-  grad.addColorStop(0, '#B3DFC7');
-  grad.addColorStop(0.5, '#7CB598');
-  grad.addColorStop(1, '#4F8268');
+  grad.addColorStop(0, '#D1F5E0');
+  grad.addColorStop(0.5, '#86EFAC');
+  grad.addColorStop(1, '#6EE7B7');
 
   let idx = 0;
   const nextPhrase = () => phrases[idx++ % phrases.length];
@@ -256,14 +256,15 @@ export function createTypographicStemTexture(phrases) {
   const rows = 20;
   for (let r = 0; r < rows; r++) {
     const y = ((r + 0.5) / rows) * h;
+    const isOutlineRow = r === 0 || r === rows - 1 || r === Math.floor(rows / 2);
     let x = -((r * 73) % 160);
     while (x < w + 40) {
       const phrase = nextPhrase();
-      ctx.font = getFontForScript(22 + (r % 3) * 3);
-      ctx.fillStyle = grad;
-      ctx.globalAlpha = 0.78 + (r % 2) * 0.22;
+      ctx.font = getFontForScript(isOutlineRow ? 28 : 24 + (r % 3) * 3);
+      ctx.fillStyle = isOutlineRow ? '#D1F5E0' : grad;
+      ctx.globalAlpha = isOutlineRow ? 1.0 : 0.85 + (r % 2) * 0.15;
       ctx.fillText(phrase, x, y);
-      x += ctx.measureText(phrase).width + 12;
+      x += ctx.measureText(phrase).width + 10;
       placedCount++;
     }
   }

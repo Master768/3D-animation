@@ -84,9 +84,14 @@ const scatterFrag = /* glsl */ `
 
 const stemGrowVert = /* glsl */ `
   varying vec2 vUv;
+  varying vec3 vViewNormal;
+  varying vec3 vViewDir;
   void main() {
     vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    vViewNormal = normalize(normalMatrix * normal);
+    vViewDir = normalize(-mvPos.xyz);
+    gl_Position = projectionMatrix * mvPos;
   }
 `;
 
@@ -95,13 +100,19 @@ const stemGrowFrag = /* glsl */ `
   uniform float uStemGrowth; // 0 (top at bud) -> 1 (full stem down to base)
   uniform float uStemAlpha;
   varying vec2 vUv;
+  varying vec3 vViewNormal;
+  varying vec3 vViewDir;
 
   void main() {
     if (vUv.x > uStemGrowth) discard;
     vec4 tex = texture2D(uTexture, vUv);
     float a = tex.a * uStemAlpha;
     if (a < 0.08) discard;
-    gl_FragColor = vec4(tex.rgb * 0.78, a);
+
+    // Subtle silhouette rim outline along both sides of the curved stem
+    float fresnel = pow(1.0 - abs(dot(normalize(vViewNormal), normalize(vViewDir))), 1.5);
+    vec3 col = tex.rgb * 1.12 + vec3(0.75, 0.98, 0.85) * fresnel * 0.42;
+    gl_FragColor = vec4(col, a);
   }
 `;
 
@@ -121,6 +132,7 @@ export default function AnimatedFlower({
   const flowerRootRef = useRef(null);
   const leafGroupRefs = useRef([]);
   const leafMeshRefs = useRef([]);
+  const sepalRefs = useRef([]);
   const lastUiSyncRef = useRef(0);
 
   // Shared parametric UV grid for all GPU-deformed petals
@@ -288,7 +300,7 @@ export default function AnimatedFlower({
       uniforms: {
         uTexture: { value: texture },
         uStemGrowth: { value: 0 },
-        uStemAlpha: { value: 0.55 },
+        uStemAlpha: { value: 0.92 },
       },
       vertexShader: stemGrowVert,
       fragmentShader: stemGrowFrag,
@@ -474,11 +486,22 @@ export default function AnimatedFlower({
     scatterResources.material.uniforms.uScatterProgress.value = scatterP;
     scatterResources.material.uniforms.uGlobalFade.value = scatterFade;
 
-    // 2. Direct assembly of the petals + stem/leaves (0.04 -> 0.38)
-    const assembleP = smoothstep(0.0, 0.38, globalP);
+    // 2. Bud, Receptacle & Sepals reveal (stem/leaves visible and crisp)
     const budReveal = smoothstep(0.02, 0.2, globalP);
-    stemResources.recepMaterial.opacity = smoothstep(0.14, 0.34, globalP) * 0.52;
-    leafResources.material.opacity = smoothstep(0.14, 0.34, globalP) * 0.68;
+    stemResources.recepMaterial.opacity = smoothstep(0.12, 0.32, globalP) * 0.85;
+    leafResources.material.opacity = smoothstep(0.12, 0.32, globalP) * 0.88;
+
+    // Animate 6 sepals from cradling the closed bud (+0.52 rad) -> blooming outward (-0.82 rad)
+    const sepalBloom = smoothstep(0.36, 0.72, globalP);
+    const sepalEase = 1 - Math.pow(1 - sepalBloom, 3);
+    for (let i = 0; i < sepalRefs.current.length; i++) {
+      const sp = sepalRefs.current[i];
+      if (sp) {
+        sp.rotation.z = 0.52 + (-0.82 - 0.52) * sepalEase;
+        sp.position.x = 0.42 + (0.24 - 0.42) * sepalEase;
+        sp.position.y = -0.04 + (-0.34 - -0.04) * sepalEase;
+      }
+    }
 
     // 3. Stem grows downward from the bud (0.08 -> 0.38)
     const stemGrow = smoothstep(
@@ -588,16 +611,19 @@ export default function AnimatedFlower({
         ))}
       </group>
 
-      {/* Typographic Receptacle & 6 Larger Calyx Sepals tucked completely below outer petals */}
+      {/* Typographic Receptacle & 6 Animated Calyx Sepals (cradling bud -> blooming open) */}
       <group position={position} rotation={rotation}>
         <mesh geometry={receptacleGeometry} material={stemResources.recepMaterial} />
         {sepals.map((az, idx) => (
           <group key={idx} rotation={[0, az, 0]}>
             <mesh
+              ref={(el) => {
+                sepalRefs.current[idx] = el;
+              }}
               geometry={sepalGeo}
               material={leafResources.material}
-              position={[0.24, -0.34, 0]}
-              rotation={[0, 0, -0.82]}
+              position={[0.42, -0.04, 0]}
+              rotation={[0, 0, 0.52]}
             />
           </group>
         ))}
