@@ -167,7 +167,7 @@ export default function AnimatedFlower({
     const atlas = generateTextAtlas(languageData, atlasCfg);
     atlas.texture.anisotropy = Math.min(isMobile ? 4 : 8, gl.capabilities.getMaxAnisotropy());
 
-    const count = isMobile ? 3200 : 6000;
+    const count = isMobile ? 6500 : 12000;
     const rng = createSeededRng(flowerConfig.seed + 999);
     const aStartPos = new Float32Array(count * 3);
     const aTargetPos = new Float32Array(count * 3);
@@ -491,15 +491,15 @@ export default function AnimatedFlower({
     stemResources.recepMaterial.opacity = smoothstep(0.12, 0.32, globalP) * 0.85;
     leafResources.material.opacity = smoothstep(0.12, 0.32, globalP) * 0.88;
 
-    // Animate 6 sepals from cradling the closed bud (+0.58 rad) -> holding the open flower (-0.18 rad)
+    // Animate 6 sepals from cradling the closed bud (+0.58 rad) -> hugging & holding the open bloom (-0.22 rad)
     const sepalBloom = smoothstep(0.36, 0.72, globalP);
     const sepalEase = 1 - Math.pow(1 - sepalBloom, 3);
     for (let i = 0; i < sepalRefs.current.length; i++) {
       const sp = sepalRefs.current[i];
       if (sp) {
-        sp.rotation.z = 0.58 + (-0.18 - 0.58) * sepalEase;
-        sp.position.x = 0.4 + (0.36 - 0.4) * sepalEase;
-        sp.position.y = -0.02 + (-0.12 - -0.02) * sepalEase;
+        sp.rotation.z = 0.58 + (-0.22 - 0.58) * sepalEase;
+        sp.position.x = 0.36 + (0.38 - 0.36) * sepalEase;
+        sp.position.y = -0.02 + (-0.1 - -0.02) * sepalEase;
       }
     }
 
@@ -622,7 +622,7 @@ export default function AnimatedFlower({
               }}
               geometry={sepalGeo}
               material={leafResources.material}
-              position={[0.4, -0.02, 0]}
+              position={[0.36, -0.02, 0]}
               rotation={[0, 0, 0.58]}
             />
           </group>

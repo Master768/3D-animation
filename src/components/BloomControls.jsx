@@ -4,10 +4,14 @@ const TOTAL_SENTENCES = 22186;
 const TOTAL_LANGUAGES = 117;
 
 export default function BloomControls({ bloomProgress }) {
-  // Tick sentences smoothly from 0 -> 22,186 during scatter-to-bloom assembly (0 -> 0.55)
+  // Tick sentences (0 -> 22,186) and languages (0 -> 117) smoothly during scatter-to-bloom assembly
   const countProgress = Math.min(1, bloomProgress / 0.55);
   const eased = 1 - Math.pow(1 - countProgress, 2.2);
   const currentSentences = Math.round(TOTAL_SENTENCES * eased);
+
+  const langProgress = Math.min(1, bloomProgress / 0.42);
+  const langEased = 1 - Math.pow(1 - langProgress, 1.8);
+  const currentLanguages = Math.round(TOTAL_LANGUAGES * langEased);
 
   return (
     <>
@@ -92,7 +96,7 @@ export default function BloomControls({ bloomProgress }) {
                 textShadow: '0 0 12px rgba(249, 250, 251, 0.22)',
               }}
             >
-              {TOTAL_LANGUAGES}
+              {currentLanguages}
             </span>
             <span
               style={{
