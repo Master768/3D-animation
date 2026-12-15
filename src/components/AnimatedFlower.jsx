@@ -146,12 +146,16 @@ export default function AnimatedFlower({
     [flowerConfig]
   );
 
-  // Scatter particle cloud (6,000 swirling multilingual phrases converging into bud & curved stem)
+  // Scatter particle cloud (responsive count & atlas size for smooth mobile 60fps)
   const scatterResources = useMemo(() => {
-    const atlas = generateTextAtlas(languageData, typographyConfig.atlas);
-    atlas.texture.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+    const atlasCfg = isMobile
+      ? { ...typographyConfig.atlas, size: 2048, fontSize: 34 }
+      : typographyConfig.atlas;
+    const atlas = generateTextAtlas(languageData, atlasCfg);
+    atlas.texture.anisotropy = Math.min(isMobile ? 4 : 8, gl.capabilities.getMaxAnisotropy());
 
-    const count = 6000;
+    const count = isMobile ? 3200 : 6000;
     const rng = createSeededRng(flowerConfig.seed + 999);
     const aStartPos = new Float32Array(count * 3);
     const aTargetPos = new Float32Array(count * 3);

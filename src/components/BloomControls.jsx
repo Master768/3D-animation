@@ -1,124 +1,109 @@
 import React from 'react';
 
-export default function BloomControls({
-  bloomProgress,
-  isPlaying,
-  speed,
-  renderMode,
-  onTogglePlay,
-  onReplay,
-  onReset,
-  onChangeSpeed,
-  onScrubProgress,
-  onChangeRenderMode,
-  onSelectView,
-}) {
+const TOTAL_SENTENCES = 22186;
+const TOTAL_LANGUAGES = 117;
+
+export default function BloomControls({ bloomProgress }) {
+  // Tick sentences smoothly from 0 -> 22,186 during scatter-to-bloom assembly (0 -> 0.55)
+  const countProgress = Math.min(1, bloomProgress / 0.55);
+  const eased = 1 - Math.pow(1 - countProgress, 2.2);
+  const currentSentences = Math.round(TOTAL_SENTENCES * eased);
+
   return (
     <>
       <div
         style={{
           position: 'fixed',
-          top: 16,
-          left: 16,
+          top: 'max(16px, env(safe-area-inset-top))',
+          left: 'max(18px, env(safe-area-inset-left))',
           zIndex: 20,
           display: 'flex',
           flexDirection: 'column',
-          gap: 8,
-          padding: '12px 14px',
-          background: 'rgba(10, 10, 14, 0.78)',
-          border: '1px solid rgba(255, 255, 255, 0.14)',
-          borderRadius: 10,
-          color: '#e5e7eb',
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-          fontSize: 11,
-          backdropFilter: 'blur(8px)',
-          width: 270,
+          gap: 10,
+          pointerEvents: 'none',
+          fontFamily: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
         }}
       >
-        <div style={{ color: '#f9a8d4', fontWeight: 600 }}>
-          Language of Love — Stage 3 Bloom
-        </div>
-        <div style={{ color: '#9ca3af', fontSize: 10 }}>
-          22,186 expressions • 117 languages
-        </div>
-
-        {/* Playback Controls */}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button type="button" onClick={onTogglePlay} style={btnStyle}>
-            {isPlaying ? 'Pause' : bloomProgress >= 1 ? 'Resume' : 'Play'}
-          </button>
-          <button type="button" onClick={onReplay} style={btnStyle}>
-            Replay
-          </button>
-          <button type="button" onClick={onReset} style={btnStyle}>
-            Reset Bud
-          </button>
-        </div>
-
-        {/* Manual Bloom Progress Slider */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', color: '#d1d5db' }}>
-            <span>Bloom Progress</span>
-            <span>{Math.round(bloomProgress * 100)}%</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <span
+            style={{
+              fontSize: 'clamp(10px, 2.6vw, 11px)',
+              color: 'rgba(219, 154, 178, 0.78)',
+              letterSpacing: '0.04em',
+            }}
+          >
+            sentences
+          </span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 6,
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            <span
+              style={{
+                fontSize: 'clamp(18px, 5vw, 22px)',
+                fontWeight: 700,
+                color: '#f9fafb',
+                letterSpacing: '-0.02em',
+                textShadow: '0 0 12px rgba(249, 250, 251, 0.22)',
+              }}
+            >
+              {currentSentences.toLocaleString()}
+            </span>
+            <span
+              style={{
+                fontSize: 'clamp(11px, 3vw, 12px)',
+                fontWeight: 400,
+                color: 'rgba(156, 163, 175, 0.7)',
+              }}
+            >
+              / {TOTAL_SENTENCES.toLocaleString()}
+            </span>
           </div>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.002}
-            value={bloomProgress}
-            onChange={(e) => onScrubProgress(parseFloat(e.target.value))}
-            style={{ width: '100%', accentColor: '#ec4899', cursor: 'pointer' }}
-          />
         </div>
 
-        {/* Speed Selector */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <span style={{ color: '#9ca3af' }}>Speed:</span>
-          {[0.5, 1, 2].map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => onChangeSpeed(s)}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          <span
+            style={{
+              fontSize: 'clamp(10px, 2.6vw, 11px)',
+              color: 'rgba(219, 154, 178, 0.78)',
+              letterSpacing: '0.04em',
+            }}
+          >
+            languages
+          </span>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 6,
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            <span
               style={{
-                ...btnStyle,
-                borderColor:
-                  speed === s ? 'rgba(244, 114, 182, 0.8)' : 'rgba(255, 255, 255, 0.16)',
+                fontSize: 'clamp(18px, 5vw, 22px)',
+                fontWeight: 700,
+                color: '#f9fafb',
+                letterSpacing: '-0.02em',
+                textShadow: '0 0 12px rgba(249, 250, 251, 0.22)',
               }}
             >
-              {s}x
-            </button>
-          ))}
-        </div>
-
-        {/* Camera & Render Mode */}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-          <button type="button" onClick={() => onSelectView('flower')} style={btnStyle}>
-            Flower View
-          </button>
-          <button type="button" onClick={() => onSelectView('detail')} style={btnStyle}>
-            Detail View
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-          <span style={{ color: '#9ca3af' }}>Mode:</span>
-          {['typography', 'geometry', 'comparison'].map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => onChangeRenderMode(mode)}
+              {TOTAL_LANGUAGES}
+            </span>
+            <span
               style={{
-                ...btnStyle,
-                borderColor:
-                  renderMode === mode
-                    ? 'rgba(244, 114, 182, 0.8)'
-                    : 'rgba(255, 255, 255, 0.16)',
+                fontSize: 'clamp(11px, 3vw, 12px)',
+                fontWeight: 400,
+                color: 'rgba(156, 163, 175, 0.7)',
               }}
             >
-              {mode}
-            </button>
-          ))}
+              / {TOTAL_LANGUAGES}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -126,9 +111,10 @@ export default function BloomControls({
       <div
         style={{
           position: 'fixed',
-          bottom: 26,
+          bottom: 'max(22px, env(safe-area-inset-bottom))',
           left: '50%',
           transform: 'translateX(-50%)',
+          width: '90vw',
           textAlign: 'center',
           pointerEvents: 'none',
           zIndex: 15,
@@ -136,7 +122,7 @@ export default function BloomControls({
           transition: 'opacity 0.8s ease',
           fontFamily: 'Georgia, serif',
           fontStyle: 'italic',
-          fontSize: 'clamp(16px, 2vw, 22px)',
+          fontSize: 'clamp(15px, 3.8vw, 22px)',
           color: 'rgba(249, 250, 251, 0.9)',
           textShadow: '0 2px 16px rgba(0, 0, 0, 0.9)',
         }}
@@ -146,14 +132,3 @@ export default function BloomControls({
     </>
   );
 }
-
-const btnStyle = {
-  background: 'rgba(255, 255, 255, 0.07)',
-  border: '1px solid rgba(255, 255, 255, 0.16)',
-  color: '#f3f4f6',
-  borderRadius: 5,
-  padding: '4px 8px',
-  fontSize: 10,
-  fontFamily: 'inherit',
-  cursor: 'pointer',
-};

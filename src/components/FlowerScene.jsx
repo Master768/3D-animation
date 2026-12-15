@@ -95,9 +95,12 @@ function CameraController({
     }
   }, [activeView, presets, camera, controlsRef]);
 
-  useFrame(() => {
+  useFrame((state) => {
     if (!isPlaying || manualOverrideRef.current) return;
     const p = bloomProgressRef.current;
+    const aspect = state.size.width / Math.max(1, state.size.height);
+    // Pull back slightly on portrait mobile screens so wide outer petals never clip horizontally
+    const mobileZoomOut = aspect < 1 ? Math.min(1.55, 0.92 / Math.sqrt(aspect)) : 1.0;
 
     // Continuous 3D orbital angle + zoom deep into core (p ~ 0.65) -> pull back to full bloom (p = 1.0)
     const orbitAngle = p * 2.1;
@@ -107,19 +110,19 @@ function CameraController({
 
     if (p < 0.38) {
       const t = smoothstep(0, 0.38, p);
-      radius = 7.4 - t * 0.6;
+      radius = (7.4 - t * 0.6) * mobileZoomOut;
       camY = 2.1 + t * 1.3;
       tgtY = -0.3 + t * 0.2;
     } else if (p < 0.68) {
       const t = smoothstep(0.38, 0.68, p);
-      radius = 6.8 - t * 4.55; // Zoom deep into core (2.25)
+      radius = (6.8 - t * 4.55) * (aspect < 1 ? 1.15 : 1.0); // Zoom deep into core
       camY = 3.4 - t * 0.95;
-      tgtY = -0.1 + t * 1.55;  // Focus on flower core (1.45)
+      tgtY = -0.1 + t * 1.55;
     } else {
       const t = smoothstep(0.68, 1.0, p);
-      radius = 2.25 + t * 5.0; // Pull back out to 7.25
+      radius = (2.25 + t * 5.0) * mobileZoomOut; // Pull back out
       camY = 2.45 + t * 0.6;
-      tgtY = 1.45 - t * 1.7;   // Frame entire flower (-0.25)
+      tgtY = 1.45 - t * 1.7;
     }
 
     camera.position.set(
@@ -152,11 +155,14 @@ export default function FlowerScene({
   const controlsRef = useRef(null);
   const showSolid = renderMode === 'geometry' || renderMode === 'comparison';
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
   return (
     <Canvas
-      dpr={[1, 2]}
+      dpr={isMobile ? [1, 1.5] : [1, 2]}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
+        powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.08,
         outputColorSpace: THREE.SRGBColorSpace,
@@ -167,7 +173,7 @@ export default function FlowerScene({
         near: 0.05,
         far: 100,
       }}
-      style={{ width: '100%', height: '100%', background: '#000000' }}
+      style={{ width: '100%', height: '100%', background: '#000000', touchAction: 'none' }}
     >
       <color attach="background" args={['#000000']} />
 
