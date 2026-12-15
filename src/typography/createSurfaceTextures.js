@@ -3,16 +3,15 @@ import { getFontForScript } from './fontFallbacks.js';
 
 /**
  * Generates a 2048x2048 PURE TEXT petal texture with ZERO overlapping text:
- * - Strictly spaced concentric curved rows (rowStep > fontSize) so every phrase is crystal clear
- * - Interior rows stop cleanly inside the top/left/right outline borders
- * - High density via crisp 28-34px typography without cross-hatching collisions
+ * - Strictly non-overlapping concentric rows (fontSize 22-24px inside 28px row step)
+ * - Interior rows clipped away from borders so they never collide with the crisp outline
  */
 export function createTypographicPetalTexture(
   phrases,
   {
     baseColor = '#8A1C4A',
     midColor = '#C92A6D',
-    rimColor = '#FF85BC',
+    rimColor = '#FF70B0',
     seedOffset = 0,
   } = {}
 ) {
@@ -28,75 +27,78 @@ export function createTypographicPetalTexture(
   const textGrad = ctx.createLinearGradient(0, size, 0, 0);
   textGrad.addColorStop(0, baseColor);
   textGrad.addColorStop(0.35, midColor);
-  textGrad.addColorStop(0.75, '#E8438A');
+  textGrad.addColorStop(0.75, '#E07294');
   textGrad.addColorStop(1, rimColor);
 
   let idx = seedOffset * 23;
   const nextPhrase = () => phrases[idx++ % phrases.length];
   let placedCount = 0;
 
-  // 1. High-density, zero-overlap concentric curved rows (30px font, 36px radial step)
+  // 1. Interior concentric curved rows — clipped inside [62 .. size - 62] so zero border collision
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(58, 56, size - 116, size - 76);
+  ctx.clip();
+
   const pivotX = size * 0.5;
   const pivotY = size * 1.12;
-  const rMin = 280;
-  const rMax = 2190; // Stops cleanly below top outline
-  const rowStep = 36;
+  const rMin = 260;
+  const rMax = 2200;
+  const rowStep = 28; // Strictly larger than 22-24px fontSize -> zero row overlap
 
   for (let r = rMin; r <= rMax; r += rowStep) {
     const tR = (r - rMin) / (rMax - rMin);
-    const fontSize = Math.round(28 + (1 - Math.abs(tR - 0.5)) * 5); // 28..33px (< 36px step = 0 overlap)
+    const fontSize = Math.round(22 + (1 - Math.abs(tR - 0.5)) * 2);
     ctx.font = getFontForScript(fontSize);
     ctx.fillStyle = textGrad;
 
-    const spanAngle = 0.82;
-    let angle = -Math.PI * 0.5 - spanAngle + ((r % 72) * 0.0007);
+    const spanAngle = 0.88;
+    let angle = -Math.PI * 0.5 - spanAngle + ((r % 56) * 0.0007);
     const endAngle = -Math.PI * 0.5 + spanAngle;
 
     while (angle < endAngle) {
       const phrase = nextPhrase();
-      const w = ctx.measureText(phrase).width + 14;
+      const w = ctx.measureText(phrase).width + 16; // Clean horizontal gap between phrases
       const dA = w / r;
       const midA = angle + dA * 0.5;
 
       const px = pivotX + Math.cos(midA) * r;
       const py = pivotY + Math.sin(midA) * r;
 
-      // Stay strictly inside left/right/top outline margins (60px inset)
-      if (px >= 64 && px <= size - 64 && py >= 64 && py <= size - 20) {
+      if (px >= 58 && px <= size - 58 && py >= 58 && py <= size - 20) {
         ctx.save();
         ctx.translate(px, py);
         ctx.rotate(midA + Math.PI * 0.5);
         ctx.globalAlpha = 0.78 + tR * 0.22;
-        ctx.fillText(phrase, -w * 0.5, 0);
+        ctx.fillText(phrase, -w * 0.5 + 8, 0);
         ctx.restore();
         placedCount++;
       }
       angle += dA;
     }
   }
+  ctx.restore();
 
-  // 2. Crisp non-overlapping typographic outline along top, left, and right borders
+  // 2. Crisp non-overlapping typographic outline along top, left, and right petal borders
   ctx.save();
-  ctx.font = getFontForScript(38);
+  ctx.font = getFontForScript(30);
   ctx.fillStyle = rimColor;
   ctx.globalAlpha = 1.0;
 
-  // Top rim
-  let xCursor = 60;
-  while (xCursor < size - 60) {
+  let xCursor = 56;
+  while (xCursor < size - 64) {
     const phrase = nextPhrase();
     const w = ctx.measureText(phrase).width + 18;
-    if (xCursor + w > size - 56) break;
-    const yWave = 28 + Math.sin((xCursor / size) * Math.PI) * 8;
+    if (xCursor + w > size - 52) break;
+    const yWave = 26 + Math.sin((xCursor / size) * Math.PI) * 8;
     ctx.fillText(phrase, xCursor, yWave);
     xCursor += w;
     placedCount++;
   }
 
-  // Left & Right borders (running from base to top rim)
   for (const edgeX of [26, size - 26]) {
     let yCursor = size - 36;
-    while (yCursor > 70) {
+    while (yCursor > 72) {
       const phrase = nextPhrase();
       const w = ctx.measureText(phrase).width + 18;
       if (yCursor - w < 56) break;
@@ -121,9 +123,9 @@ export function createTypographicPetalTexture(
 }
 
 /**
- * Generates a 2048x2048 PURE TEXT botanical leaf texture with ZERO overlap:
- * - Top half (+16 deg) and bottom half (-54 deg) clipped cleanly away from midrib & edges
- * - High density 28-32px glyphs with 36px line spacing
+ * Generates a 2048x2048 PURE TEXT botanical leaf texture with ZERO overlapping text:
+ * - Top half (+16 deg) and bottom half (-54 deg) clipped away from midrib & outer edges
+ * - 30px row step with 22-24px glyphs for dense, crystal-clear readability
  */
 export function createTypographicLeafTexture(
   phrases,
@@ -147,28 +149,27 @@ export function createTypographicLeafTexture(
   function fillHalf(isTop, angleRad) {
     ctx.save();
     ctx.beginPath();
-    // Leave clean 54px margin around top/bottom edges and central midrib so rows never collide
     if (isTop) {
-      ctx.rect(0, 56, size, size * 0.5 - 92);
+      ctx.rect(0, 52, size, size * 0.5 - 86);
     } else {
-      ctx.rect(0, size * 0.5 + 36, size, size * 0.5 - 92);
+      ctx.rect(0, size * 0.5 + 34, size, size * 0.5 - 86);
     }
     ctx.clip();
 
     ctx.translate(size * 0.5, size * 0.5);
     ctx.rotate(angleRad);
 
-    for (let y = -size; y < size; y += 36) {
-      const fontSize = 27 + Math.floor(((Math.abs(y) / 36) % 3) * 2); // 27..31px (< 36px step)
+    for (let y = -size; y < size; y += 30) {
+      const fontSize = 22 + ((Math.abs(y) / 30) % 2) * 2;
       ctx.font = getFontForScript(fontSize);
-      ctx.fillStyle = Math.abs(y) % 72 === 0 ? dimColor : color;
+      ctx.fillStyle = Math.abs(y) % 60 === 0 ? dimColor : color;
 
       let x = -size + ((Math.abs(y) * 13) % 120);
       while (x < size) {
         const phrase = nextPhrase();
         ctx.globalAlpha = 0.72 + ((x + size) / (2 * size)) * 0.28;
         ctx.fillText(phrase, x, y);
-        x += ctx.measureText(phrase).width + 14;
+        x += ctx.measureText(phrase).width + 16;
         placedCount++;
       }
     }
@@ -183,11 +184,11 @@ export function createTypographicLeafTexture(
     ctx.font = getFontForScript(fontSize);
     ctx.fillStyle = col;
     ctx.globalAlpha = alpha;
-    let x = 18;
-    while (x < size - 18) {
+    let x = 16;
+    while (x < size - 24) {
       const phrase = nextPhrase();
-      const w = ctx.measureText(phrase).width + 16;
-      if (x + w > size - 12) break;
+      const w = ctx.measureText(phrase).width + 18;
+      if (x + w > size - 16) break;
       ctx.fillText(phrase, x, yPos);
       x += w;
       placedCount++;
@@ -195,9 +196,9 @@ export function createTypographicLeafTexture(
     ctx.restore();
   };
 
-  drawHorizontalRow(size * 0.5, 42, 1.0, '#D1F5E0');
-  drawHorizontalRow(26, 38, 1.0, '#D1F5E0');
-  drawHorizontalRow(size - 26, 38, 1.0, '#D1F5E0');
+  drawHorizontalRow(size * 0.5, 32, 1.0, '#D1F5E0');
+  drawHorizontalRow(26, 28, 1.0, '#D1F5E0');
+  drawHorizontalRow(size - 26, 28, 1.0, '#D1F5E0');
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.minFilter = THREE.LinearMipmapLinearFilter;
@@ -231,19 +232,18 @@ export function createTypographicStemTexture(phrases) {
   const nextPhrase = () => phrases[idx++ % phrases.length];
   let placedCount = 0;
 
-  // 16 rows in 512px -> 32px per row; 22-26px font guarantees zero vertical overlap
-  const rows = 16;
+  const rows = 16; // 32px per row, 20-24px glyphs -> zero vertical overlap
   for (let r = 0; r < rows; r++) {
     const y = ((r + 0.5) / rows) * h;
     const isOutlineRow = r === 0 || r === rows - 1 || r === Math.floor(rows / 2);
     let x = -((r * 73) % 160);
     while (x < w + 40) {
       const phrase = nextPhrase();
-      ctx.font = getFontForScript(isOutlineRow ? 26 : 22 + (r % 3) * 2);
+      ctx.font = getFontForScript(isOutlineRow ? 24 : 20 + (r % 2) * 2);
       ctx.fillStyle = isOutlineRow ? '#D1F5E0' : grad;
-      ctx.globalAlpha = isOutlineRow ? 1.0 : 0.88 + (r % 2) * 0.12;
+      ctx.globalAlpha = isOutlineRow ? 1.0 : 0.85 + (r % 2) * 0.15;
       ctx.fillText(phrase, x, y);
-      x += ctx.measureText(phrase).width + 14;
+      x += ctx.measureText(phrase).width + 16;
       placedCount++;
     }
   }

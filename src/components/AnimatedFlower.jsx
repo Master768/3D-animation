@@ -491,15 +491,15 @@ export default function AnimatedFlower({
     stemResources.recepMaterial.opacity = smoothstep(0.12, 0.32, globalP) * 0.85;
     leafResources.material.opacity = smoothstep(0.12, 0.32, globalP) * 0.88;
 
-    // Animate 6 sepals from cradling the closed bud (+0.52 rad) -> blooming outward (-0.82 rad)
+    // Animate 6 sepals from cradling the closed bud (+0.58 rad) -> holding the open flower (-0.18 rad)
     const sepalBloom = smoothstep(0.36, 0.72, globalP);
     const sepalEase = 1 - Math.pow(1 - sepalBloom, 3);
     for (let i = 0; i < sepalRefs.current.length; i++) {
       const sp = sepalRefs.current[i];
       if (sp) {
-        sp.rotation.z = 0.52 + (-0.82 - 0.52) * sepalEase;
-        sp.position.x = 0.42 + (0.24 - 0.42) * sepalEase;
-        sp.position.y = -0.04 + (-0.34 - -0.04) * sepalEase;
+        sp.rotation.z = 0.58 + (-0.18 - 0.58) * sepalEase;
+        sp.position.x = 0.4 + (0.36 - 0.4) * sepalEase;
+        sp.position.y = -0.02 + (-0.12 - -0.02) * sepalEase;
       }
     }
 
@@ -622,8 +622,8 @@ export default function AnimatedFlower({
               }}
               geometry={sepalGeo}
               material={leafResources.material}
-              position={[0.42, -0.04, 0]}
-              rotation={[0, 0, 0.52]}
+              position={[0.4, -0.02, 0]}
+              rotation={[0, 0, 0.58]}
             />
           </group>
         ))}
